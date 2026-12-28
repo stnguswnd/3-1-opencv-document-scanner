@@ -1,0 +1,21 @@
+image_id,condition,config_id,corners,status,review,reason,before,after
+doc01,complex,5-50-150,"[[21.5, 58.29999923706055], [308.70001220703125, 35.29999923706055], [374.79998779296875, 477.5], [18.399999618530273, 486.70001220703125]]",detected,pending,,local/results/doc01-5-50-150-overlay.jpg,local/results/doc01-5-50-150-binary.png
+doc02,shadow,5-50-150,,no_quad,pending,,local/results/doc02-5-50-150-overlay.jpg,
+doc03,complex,5-50-150,"[[241.8000030517578, 404.0], [923.7999877929688, 472.0], [909.2999877929688, 674.7999877929688], [228.8000030517578, 605.2999877929688]]",detected,pending,,local/results/doc03-5-50-150-overlay.jpg,local/results/doc03-5-50-150-binary.png
+doc04,complex,5-50-150,,no_quad,pending,,local/results/doc04-5-50-150-overlay.jpg,
+doc05,complex,5-50-150,"[[105.69999694824219, 120.19999694824219], [949.9000244140625, 55.0], [1048.4000244140625, 1333.5999755859375], [192.60000610351562, 1391.5]]",detected,pending,,local/results/doc05-5-50-150-overlay.jpg,local/results/doc05-5-50-150-binary.png
+doc06,simple,5-50-150,"[[66.5999984741211, 53.599998474121094], [1025.199951171875, 46.29999923706055], [1025.199951171875, 1393.0], [66.5999984741211, 1390.0999755859375]]",detected,pending,,local/results/doc06-5-50-150-overlay.jpg,local/results/doc06-5-50-150-binary.png
+doc07,complex,5-50-150,"[[0.0, 147.6999969482422], [848.5, 0.0], [1084.5999755859375, 1375.5999755859375], [0.0, 1229.4000244140625]]",detected,pending,,local/results/doc07-5-50-150-overlay.jpg,local/results/doc07-5-50-150-binary.png
+doc08,shadow,5-50-150,,no_quad,pending,,local/results/doc08-5-50-150-overlay.jpg,
+doc09,simple,5-50-150,,no_quad,pending,,local/results/doc09-5-50-150-overlay.jpg,
+doc10,shadow,5-50-150,,no_quad,pending,,local/results/doc10-5-50-150-overlay.jpg,
+doc11,complex,5-50-150,,no_quad,pending,,local/results/doc11-5-50-150-overlay.jpg,
+doc12,simple,5-50-150,"[[43.400001525878906, 34.79999923706055], [1403.0999755859375, 33.29999923706055], [1407.5, 1049.800048828125], [43.400001525878906, 1046.9000244140625]]",detected,pending,,local/results/doc12-5-50-150-overlay.jpg,local/results/doc12-5-50-150-binary.png
+doc13,simple,5-50-150,"[[169.39999389648438, 18.799999237060547], [916.5999755859375, 11.600000381469727], [916.5999755859375, 1427.699951171875], [168.0, 1429.199951171875]]",detected,pending,,local/results/doc13-5-50-150-overlay.jpg,local/results/doc13-5-50-150-binary.png
+doc14,shadow,5-50-150,,no_quad,pending,,local/results/doc14-5-50-150-overlay.jpg,
+doc15,perspective,5-50-150,"[[209.0, 354.29998779296875], [727.2999877929688, 182.1999969482422], [1397.800048828125, 427.8999938964844], [1051.699951171875, 812.2999877929688]]",detected,pending,,local/results/doc15-5-50-150-overlay.jpg,local/results/doc15-5-50-150-binary.png
+doc16,perspective,5-50-150,"[[20.299999237060547, 84.0], [1026.5999755859375, 0.0], [1443.699951171875, 1084.5999755859375], [13.0, 1059.9000244140625]]",detected,pending,,local/results/doc16-5-50-150-overlay.jpg,local/results/doc16-5-50-150-binary.png
+doc17,perspective,5-50-150,,no_quad,pending,,local/results/doc17-5-50-150-overlay.jpg,
+doc18,simple,5-50-150,,no_quad,pending,,local/results/doc18-5-50-150-overlay.jpg,
+doc19,shadow,5-50-150,,no_quad,pending,,local/results/doc19-5-50-150-overlay.jpg,
+doc20,simple,5-50-150,"[[65.5999984741211, 68.5999984741211], [983.5, 71.5999984741211], [986.5, 1413.5], [62.599998474121094, 1412.0]]",detected,pending,,local/results/doc20-5-50-150-overlay.jpg,local/results/doc20-5-50-150-binary.png
