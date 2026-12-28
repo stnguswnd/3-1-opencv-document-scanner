@@ -35,17 +35,25 @@ def scan(image, config=Config()):
                   warped=None, binary=None, corners=None, status='no_quad')
     contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
     h, w = gray.shape
-    for contour in sorted(contours, key=cv2.contourArea, reverse=True):
+    ranked = sorted(contours, key=cv2.contourArea, reverse=True)
+    # Explain rejections without changing the order or thresholds of candidates.
+    result['max_contour_pct'] = 100 * cv2.contourArea(ranked[0]) / (w*h) if ranked else 0.
+    result['rejections'] = []
+    for contour in ranked:
         if cv2.contourArea(contour) < .08*h*w:
+            result['rejections'].append('remaining area < 8%')
             break
         for ratio in (.02, .03, .04):
             q = cv2.approxPolyDP(contour, ratio*cv2.arcLength(contour, True), True)
             if len(q) != 4 or not cv2.isContourConvex(q):
+                result['rejections'].append(f'vertices={len(q)}' if len(q) != 4 else 'nonconvex')
                 continue
             p = order_points(q[:, 0])
             area = cv2.contourArea(p) / (w*h)
             side = np.linalg.norm(p - np.roll(p, 1, axis=0), axis=1)
             if not .08 <= area < .97 or side.min() < min(w, h)*.08 or side.max()/side.min() > 5:
+                result['rejections'].append(
+                    f'area={area:.2%}, min_side={side.min()/min(w,h):.1%}, ratio={side.max()/side.min():.2f}')
                 continue
             p *= np.array([image.shape[1]/w, image.shape[0]/h])
             cv2.polylines(overlay, [p.astype(np.int32)], True, (0, 200, 0), 5)

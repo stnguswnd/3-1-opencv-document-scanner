@@ -16,6 +16,32 @@ TAGS = {i: tag for tag, ids in {
 }.items() for i in ids}
 LMS_HASH = '5a89619ffa06914ed232b7a6f3285954b5dc1c1e1bf6a07906a322c82d1973a6'
 
+# Secondary qualitative tags from the LMS images, independent of review labels.
+# Angle describes apparent perspective only. No camera angles are available.
+VISUAL = {
+    1: ('mixed', 'mixed', 'complex', 'collage'),
+    2: ('shadow', 'oblique', 'simple', 'glare and crop'),
+    3: ('shadow', 'near_front', 'complex', 'creased paper'),
+    4: ('uneven', 'oblique', 'complex', 'desk items and crop'),
+    5: ('uneven', 'near_front', 'complex', 'patterned cloth'),
+    6: ('even', 'near_front', 'simple', 'visible border'),
+    7: ('even', 'near_front', 'complex', 'wood grain and objects'),
+    8: ('shadow', 'oblique', 'simple', 'bright strip'),
+    9: ('even', 'oblique', 'simple', 'pale receipt'),
+    10: ('shadow', 'oblique', 'simple', 'shadow crosses page'),
+    11: ('even', 'near_front', 'complex', 'hand and pen'),
+    12: ('even', 'near_front', 'simple', 'visible border'),
+    13: ('even', 'near_front', 'simple', 'visible border'),
+    14: ('shadow', 'oblique', 'complex', 'crop'),
+    15: ('uneven', 'oblique', 'simple', 'blue corner'),
+    16: ('uneven', 'oblique', 'complex', 'reflections on patterned cloth'),
+    17: ('shadow', 'oblique', 'simple', 'crop'),
+    18: ('even', 'near_front', 'not_visible', 'no outer background'),
+    19: ('shadow', 'near_front', 'simple', 'clip'),
+    20: ('even', 'near_front', 'simple', 'visible border'),
+}
+
+
 def extract(archive, root):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
@@ -38,11 +64,12 @@ def extract(archive, root):
             path = root / f'doc{n:02}{name.suffix.lower()}'
             if path.exists() and path.read_bytes() != buf:
                 raise FileExistsError(path)
-            path.write_bytes(buf)
+            if not path.exists():
+                path.write_bytes(buf)
             tag = TAGS.get(n, 'unknown') if standard else 'unknown'
+            visual = VISUAL[n] if standard else ('unknown', 'unknown', 'unknown', 'unclassified')
             rows.append([f'doc{n:02}', path.as_posix(), 'LMS' if standard else 'local',
-                         tag, 'shadow' if tag == 'shadow' else 'unknown', 'unknown',
-                         'complex' if tag == 'complex' else 'unknown', 'visual only'])
+                         tag, *visual])
     if not rows:
         raise ValueError('no images')
     return rows

@@ -1,0 +1,12 @@
+{
+  "mission": "3-1",
+  "status": "review_validated",
+  "generated_utc": "2026-12-28T06:52:13.027727+00:00",
+  "review_count": 20,
+  "review_file": "local/reviews.csv",
+  "review_sha256": "3f24b4a5a8ff445c6e9448b49b32ad53d74415af2577b13dd906603804072dff",
+  "backup": "local/review_backups/20261228T065212-6033894a8b",
+  "scope": "이미지 판정과 조건별 성공률을 갱신했습니다. 실패 원인 서술과 실제 GUI 사용성 검토는 별도입니다.",
+  "training_performed": false,
+  "overall_mission_pass": false
+}

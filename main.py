@@ -1,18 +1,26 @@
 from pathlib import Path
 import argparse
 import cv2
+import numpy as np
 from src.scanner import Config, scan
 
 
 def save(path, a):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not cv2.imwrite(str(path), a):
+    # OpenCV's native path handling can fail on non-ASCII Windows paths.
+    success, encoded = cv2.imencode(path.suffix, a)
+    if not success:
         raise OSError(path)
+    path.write_bytes(encoded.tobytes())
 
 
 def read(path):
-    a = cv2.imread(str(path))
+    try:
+        raw = Path(path).read_bytes()
+    except OSError as exc:
+        raise ValueError(f'cannot read {path}') from exc
+    a = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR) if raw else None
     if a is None:
         raise ValueError(f'cannot decode {path}')
     return a
@@ -24,15 +32,19 @@ def gui(image, args):
                    Contours='contour_overlay', Result='binary')
     last = None
     try:
-        for win in [controls, *windows]:
+        for i, win in enumerate([controls, *windows]):
             cv2.namedWindow(win, cv2.WINDOW_NORMAL)
-            cv2.resizeWindow(win, 430, 340)
+            cv2.resizeWindow(win, 390, 290)
+            cv2.moveWindow(win, 10 + i % 3 * 415, 10 + i // 3 * 335)
         for name, value, maximum in [('k', args.blur//2, 12), ('low', args.low, 254),
                                      ('high', args.high, 255)]:
             cv2.createTrackbar(name, controls, value, maximum, lambda _: None)
         while cv2.getWindowProperty(controls, cv2.WND_PROP_VISIBLE) >= 1:
             k, low, high = (cv2.getTrackbarPos(n, controls) for n in ('k', 'low', 'high'))
-            cfg = Config(2*k+1, low, max(low+1, high), block=args.block, c=args.c)
+            if high <= low:
+                high = low + 1
+                cv2.setTrackbarPos('high', controls, high)
+            cfg = Config(2*k+1, low, high, block=args.block, c=args.c)
             if cfg != last:
                 result = scan(image, cfg)
                 for win, key in windows.items():
@@ -44,8 +56,12 @@ def gui(image, args):
             key = cv2.waitKey(30) & 255
             if key == ord('q'):
                 break
-            if key == ord('s') and result['binary'] is not None:
-                save(args.out / 'binary.png', result['binary'])
+            if key == ord('s'):
+                if result['binary'] is None:
+                    print('No document detected. No image saved.', flush=True)
+                else:
+                    save(args.out / 'binary.png', result['binary'])
+                    print('Saved', args.out / 'binary.png', flush=True)
     finally:
         cv2.destroyAllWindows()
 
@@ -58,7 +74,7 @@ if __name__ == '__main__':
     for name, value in dict(blur=5, low=50, high=150, block=31, c=10).items():
         parser.add_argument('--'+name, type=int, default=value)
     args = parser.parse_args()
-    image = read(args.image or input('Image path: '))
+    image = read(args.image or input('Image path: ').strip().strip('"'))
     if args.headless:
         res = scan(image, Config(args.blur, args.low, args.high, block=args.block, c=args.c))
         for k in ('original', 'preprocessed', 'edges', 'contour_overlay', 'warped', 'binary'):

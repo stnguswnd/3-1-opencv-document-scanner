@@ -1,21 +1,21 @@
 image_id,path,source,primary_condition,lighting,angle,background,notes
-doc01,data/raw/doc01.png,LMS,complex,unknown,unknown,complex,visual only
-doc02,data/raw/doc02.png,LMS,shadow,shadow,unknown,unknown,visual only
-doc03,data/raw/doc03.png,LMS,complex,unknown,unknown,complex,visual only
-doc04,data/raw/doc04.png,LMS,complex,unknown,unknown,complex,visual only
-doc05,data/raw/doc05.png,LMS,complex,unknown,unknown,complex,visual only
-doc06,data/raw/doc06.png,LMS,simple,unknown,unknown,unknown,visual only
-doc07,data/raw/doc07.png,LMS,complex,unknown,unknown,complex,visual only
-doc08,data/raw/doc08.png,LMS,shadow,shadow,unknown,unknown,visual only
-doc09,data/raw/doc09.png,LMS,simple,unknown,unknown,unknown,visual only
-doc10,data/raw/doc10.png,LMS,shadow,shadow,unknown,unknown,visual only
-doc11,data/raw/doc11.png,LMS,complex,unknown,unknown,complex,visual only
-doc12,data/raw/doc12.png,LMS,simple,unknown,unknown,unknown,visual only
-doc13,data/raw/doc13.png,LMS,simple,unknown,unknown,unknown,visual only
-doc14,data/raw/doc14.png,LMS,shadow,shadow,unknown,unknown,visual only
-doc15,data/raw/doc15.png,LMS,perspective,unknown,unknown,unknown,visual only
-doc16,data/raw/doc16.png,LMS,perspective,unknown,unknown,unknown,visual only
-doc17,data/raw/doc17.png,LMS,perspective,unknown,unknown,unknown,visual only
-doc18,data/raw/doc18.png,LMS,simple,unknown,unknown,unknown,visual only
-doc19,data/raw/doc19.png,LMS,shadow,shadow,unknown,unknown,visual only
-doc20,data/raw/doc20.png,LMS,simple,unknown,unknown,unknown,visual only
+doc01,data/raw/doc01.png,LMS,complex,mixed,mixed,complex,collage
+doc02,data/raw/doc02.png,LMS,shadow,shadow,oblique,simple,glare and crop
+doc03,data/raw/doc03.png,LMS,complex,shadow,near_front,complex,creased paper
+doc04,data/raw/doc04.png,LMS,complex,uneven,oblique,complex,desk items and crop
+doc05,data/raw/doc05.png,LMS,complex,uneven,near_front,complex,patterned cloth
+doc06,data/raw/doc06.png,LMS,simple,even,near_front,simple,visible border
+doc07,data/raw/doc07.png,LMS,complex,even,near_front,complex,wood grain and objects
+doc08,data/raw/doc08.png,LMS,shadow,shadow,oblique,simple,bright strip
+doc09,data/raw/doc09.png,LMS,simple,even,oblique,simple,pale receipt
+doc10,data/raw/doc10.png,LMS,shadow,shadow,oblique,simple,shadow crosses page
+doc11,data/raw/doc11.png,LMS,complex,even,near_front,complex,hand and pen
+doc12,data/raw/doc12.png,LMS,simple,even,near_front,simple,visible border
+doc13,data/raw/doc13.png,LMS,simple,even,near_front,simple,visible border
+doc14,data/raw/doc14.png,LMS,shadow,shadow,oblique,complex,crop
+doc15,data/raw/doc15.png,LMS,perspective,uneven,oblique,simple,blue corner
+doc16,data/raw/doc16.png,LMS,perspective,uneven,oblique,complex,reflections on patterned cloth
+doc17,data/raw/doc17.png,LMS,perspective,shadow,oblique,simple,crop
+doc18,data/raw/doc18.png,LMS,simple,even,near_front,not_visible,no outer background
+doc19,data/raw/doc19.png,LMS,shadow,shadow,near_front,simple,clip
+doc20,data/raw/doc20.png,LMS,simple,even,near_front,simple,visible border

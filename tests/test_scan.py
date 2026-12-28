@@ -31,10 +31,24 @@ class TestScanner(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_cycle(self.p[[1, 0, 2, 3]])
 
+    def test_convexity_both_directions_and_concave(self):
+        validate_cycle(self.p)
+        validate_cycle(self.p[::-1])
+        with self.assertRaises(ValueError):
+            validate_cycle([[0, 0], [10, 0], [1, 1], [0, 10]])
+
     def test_empty(self):
         out = scan(np.zeros((400, 500, 3), np.uint8))
         self.assertIsNone(out['binary'])
         self.assertEqual(out['status'], 'no_quad')
+        self.assertEqual(out['max_contour_pct'], 0.)
+
+    def test_small_document_rejection_explained(self):
+        image = np.zeros((400, 500, 3), np.uint8)
+        image[120:160, 150:220] = 255
+        result = scan(image)
+        self.assertTrue(0 < result['max_contour_pct'] < 8)
+        self.assertIn('remaining area < 8%', result['rejections'])
 
     def test_projection(self):
         source = np.full((300, 400, 3), 255, np.uint8)
@@ -49,8 +63,18 @@ class TestScanner(unittest.TestCase):
     def test_paths(self):
         with self.assertRaises(ValueError):
             read('missing-photo.jpg')
-        with patch('cv2.imwrite', return_value=False), self.assertRaises(OSError):
+        with patch('cv2.imencode', return_value=(False, None)), self.assertRaises(OSError):
             save('x.png', np.zeros((10, 10)))
+
+    def test_korean_path_roundtrip(self):
+        image = np.full((15, 21, 3), 42, np.uint8)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / '촬영 문서' / '시험.png'
+            save(path, image)
+            np.testing.assert_array_equal(read(path), image)
+            path.write_bytes(b'')
+            with self.assertRaises(ValueError):
+                read(path)
 
     def test_archive(self):
         with tempfile.TemporaryDirectory() as d:

@@ -10,6 +10,7 @@ import numpy as np
 from main import read, save
 from src.scanner import Config, scan
 from src.eda import analyze
+from report import load, merge
 
 
 def tile(a):
@@ -24,13 +25,14 @@ def tile(a):
 
 
 def run(rows, sweep):
+    ids = [r['image_id'] for r in rows]
+    if not ids or len(ids) != len(set(ids)) or not all(name.isalnum() for name in ids):
+        raise ValueError('manifest must contain unique nonempty alphanumeric image IDs')
     analyze(rows)
     names = 'image_id condition config_id corners status review reason before after'.split()
-    default, trials, gallery = [], [], []
+    default, trials, gallery, diagnostics = [], [], [], []
     for r in rows:
         name = r['image_id']
-        if not name.isalnum():
-            raise ValueError(name)
         image = read(r['path'])
         configs = [(5, (50, 150))]
         if sweep:
@@ -51,12 +53,23 @@ def run(rows, sweep):
             trials.append(record)
             if tag == '5-50-150':
                 default.append(record)
+                diagnostics.append([name, res['status'], f"{res['max_contour_pct']:.2f}",
+                                    ' / '.join(res['rejections'])])
                 pair = np.hstack([tile(res['contour_overlay']), tile(res['binary'])])
                 gallery.append(cv2.putText(pair, name, (5, 148), 0, .5, (0, 0, 255), 2))
     while len(gallery) % 4:
         gallery.append(np.zeros_like(gallery[0]))
     save('local/defaults.jpg', np.vstack([np.hstack(gallery[i:i+4]) for i in range(0,len(gallery),4)]))
-    for path, data in [('reports/results.csv', default), ('reports/sweep.csv', trials),
+    # Reuse judgments only if every original source field is identical.
+    fixed = default
+    if Path('local/reviews.csv').exists():
+        checked = merge([dict(zip(names, row)) for row in default], load('local/reviews.csv'))
+        fixed = [[row[key] for key in names] for row in checked]
+    with open('reports/diagnostics.csv', 'w', newline='', encoding='utf8') as f:
+        writer = csv.writer(f)
+        writer.writerow(['image_id', 'status', 'max_contour_pct', 'rejected_before_selection'])
+        writer.writerows(diagnostics)
+    for path, data in [('reports/results.csv', fixed), ('reports/sweep.csv', trials),
                        ('local/reviews.csv', default), ('local/trials.csv', trials)]:
         if path.startswith('local/') and Path(path).exists():
             continue

@@ -7,15 +7,23 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 
+def difficulty(row):
+    tags = tuple(row.get(k, 'unknown') for k in ('lighting', 'angle', 'background'))
+    if any(not tag or tag == 'unknown' for tag in tags):
+        return 'unknown'
+    return 'easy' if tags == ('even', 'near_front', 'simple') else 'hard'
+
+
 def analyze(rows):
     Path('figures').mkdir(exist_ok=True)
     Path('reports').mkdir(exist_ok=True)
-    groups = {}
+    groups, difficulty_groups = {}, {}
     with open('reports/brightness.csv', 'w', encoding='utf8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['image_id', 'mean', 'std', 'p05', 'p95', 'gradient_p90', *range(256)])
         for row in rows:
-            a = cv2.imread(row['path'], 0)
+            raw = Path(row['path']).read_bytes()
+            a = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_GRAYSCALE) if raw else None
             if a is None:
                 raise ValueError(row['path'])
             hist = np.bincount(a.ravel(), minlength=256) / a.size
@@ -23,13 +31,17 @@ def analyze(rows):
             w.writerow([row['image_id'], a.mean(), a.std(), *np.percentile(a, [5, 95]),
                         np.percentile(grad, 90), *hist])
             groups.setdefault(row['primary_condition'], []).append(hist)
-    fig, ax = plt.subplots(figsize=(9, 4))
-    for label, hists in sorted(groups.items()):
-        ax.plot(np.mean(hists, axis=0), label=f'{label} (n={len(hists)})')
-    ax.set(title='Mean normalized grayscale histogram', xlabel='Intensity (0–255)',
-           ylabel='Fraction of pixels', yscale='symlog', ylim=(0, None))
-    ax.set_yscale('symlog', linthresh=.001)
-    ax.legend()
+            difficulty_groups.setdefault(difficulty(row), []).append(hist)
+    fig, axes = plt.subplots(2, 1, figsize=(9, 7), sharex=True, sharey=True)
+    for ax, title, grouped in zip(axes, ('Scene difficulty', 'Primary condition'),
+                                  (difficulty_groups, groups)):
+        for label, hists in sorted(grouped.items()):
+            ax.plot(np.mean(hists, axis=0), label=f'{label} (n={len(hists)})')
+        ax.set(title=title, ylabel='Mean pixel fraction')
+        ax.set_yscale('symlog', linthresh=.001)
+        ax.legend()
+    axes[-1].set_xlabel('Grayscale intensity (0–255)')
+    axes[-1].set_ylim(bottom=0)
     fig.tight_layout()
     fig.savefig('figures/brightness.png')
     plt.close(fig)
