@@ -1,0 +1,21 @@
+image_id,path,source,primary_condition,lighting,angle,background,notes
+doc01,data/raw/doc01.png,LMS,complex,unknown,unknown,complex,visual only
+doc02,data/raw/doc02.png,LMS,shadow,shadow,unknown,unknown,visual only
+doc03,data/raw/doc03.png,LMS,complex,unknown,unknown,complex,visual only
+doc04,data/raw/doc04.png,LMS,complex,unknown,unknown,complex,visual only
+doc05,data/raw/doc05.png,LMS,complex,unknown,unknown,complex,visual only
+doc06,data/raw/doc06.png,LMS,simple,unknown,unknown,unknown,visual only
+doc07,data/raw/doc07.png,LMS,complex,unknown,unknown,complex,visual only
+doc08,data/raw/doc08.png,LMS,shadow,shadow,unknown,unknown,visual only
+doc09,data/raw/doc09.png,LMS,simple,unknown,unknown,unknown,visual only
+doc10,data/raw/doc10.png,LMS,shadow,shadow,unknown,unknown,visual only
+doc11,data/raw/doc11.png,LMS,complex,unknown,unknown,complex,visual only
+doc12,data/raw/doc12.png,LMS,simple,unknown,unknown,unknown,visual only
+doc13,data/raw/doc13.png,LMS,simple,unknown,unknown,unknown,visual only
+doc14,data/raw/doc14.png,LMS,shadow,shadow,unknown,unknown,visual only
+doc15,data/raw/doc15.png,LMS,perspective,unknown,unknown,unknown,visual only
+doc16,data/raw/doc16.png,LMS,perspective,unknown,unknown,unknown,visual only
+doc17,data/raw/doc17.png,LMS,perspective,unknown,unknown,unknown,visual only
+doc18,data/raw/doc18.png,LMS,simple,unknown,unknown,unknown,visual only
+doc19,data/raw/doc19.png,LMS,shadow,shadow,unknown,unknown,visual only
+doc20,data/raw/doc20.png,LMS,simple,unknown,unknown,unknown,visual only
