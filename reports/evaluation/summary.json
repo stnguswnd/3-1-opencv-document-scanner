@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-29",
+  "automatic_detection": {
+    "total": 20,
+    "detected": 10,
+    "conditions": {
+      "complex": {
+        "total": 6,
+        "detected": 4
+      },
+      "perspective": {
+        "total": 3,
+        "detected": 2
+      },
+      "shadow": {
+        "total": 5,
+        "detected": 0
+      },
+      "simple": {
+        "total": 6,
+        "detected": 4
+      }
+    }
+  },
+  "sweep": {
+    "runs": 180,
+    "detections_by_config": {
+      "5-50-150": 10,
+      "3-30-90": 12,
+      "3-50-150": 11,
+      "3-90-200": 8,
+      "5-30-90": 11,
+      "5-90-200": 7,
+      "9-30-90": 7,
+      "9-50-150": 7,
+      "9-90-200": 3
+    }
+  },
+  "new_human_review_performed": false,
+  "note": "Historical success labels remain in original reports/results.csv; new runs stay pending."
+}

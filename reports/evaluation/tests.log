@@ -1,0 +1,30 @@
+test_invalid_parameters_are_rejected_before_io (test_cli.CliTests) ... ok
+test_missing_path_has_readable_error (test_cli.CliTests) ... ok
+test_nonimage_file_has_readable_error (test_cli.CliTests) ... ok
+test_sliders_and_save_with_no_detection (test_gui.GuiTests) ... No document detected. No image saved.
+ok
+test_projected_corners (test_projection.Perspective) ... ok
+test_conditions_align_by_id_and_keep_partial_in_failures (test_report.ReviewTests) ... ok
+test_difficulty_independent_of_review_and_missing_data (test_report.ReviewTests) ... ok
+test_missing_warp (test_report.ReviewTests) ... ok
+test_pending_and_partial (test_report.ReviewTests) ... ok
+test_repeated_source_id_rejected (test_report.ReviewTests) ... ok
+test_changed_source_blocks_reuse (test_review_reuse.ReviewReuseTests) ... ok
+test_fresh_clone_reuses_verified_report (test_review_reuse.ReviewReuseTests) ... ok
+test_no_review_keeps_pending (test_review_reuse.ReviewReuseTests) ... ok
+test_archive (test_scan.TestScanner) ... ok
+test_config (test_scan.TestScanner) ... ok
+test_convexity_both_directions_and_concave (test_scan.TestScanner) ... ok
+test_diamond (test_scan.TestScanner) ... ok
+test_empty (test_scan.TestScanner) ... ok
+test_invalid (test_scan.TestScanner) ... ok
+test_korean_path_roundtrip (test_scan.TestScanner) ... ok
+test_paths (test_scan.TestScanner) ... ok
+test_permutations (test_scan.TestScanner) ... ok
+test_projection (test_scan.TestScanner) ... ok
+test_small_document_rejection_explained (test_scan.TestScanner) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.057s
+
+OK

@@ -1,5 +1,6 @@
 from pathlib import Path
 import argparse
+import sys
 import cv2
 import numpy as np
 from src.scanner import Config, scan
@@ -66,20 +67,31 @@ def gui(image, args):
         cv2.destroyAllWindows()
 
 
-if __name__ == '__main__':
+def main(argv=None):
+    """Run the scanner and return a readable failure instead of a traceback."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--image')
     parser.add_argument('--headless', action='store_true')
     parser.add_argument('--out', type=Path, default=Path('output'))
     for name, value in dict(blur=5, low=50, high=150, block=31, c=10).items():
         parser.add_argument('--'+name, type=int, default=value)
-    args = parser.parse_args()
-    image = read(args.image or input('Image path: ').strip().strip('"'))
-    if args.headless:
-        res = scan(image, Config(args.blur, args.low, args.high, block=args.block, c=args.c))
-        for k in ('original', 'preprocessed', 'edges', 'contour_overlay', 'warped', 'binary'):
-            if res[k] is not None:
-                save(args.out / (k+'.png'), res[k])
-        print(res['status'])
-    else:
-        gui(image, args)
+    args = parser.parse_args(argv)
+    try:
+        config = Config(args.blur, args.low, args.high, block=args.block, c=args.c)
+        image = read(args.image or input('Image path: ').strip().strip('"'))
+        if args.headless:
+            res = scan(image, config)
+            for k in ('original', 'preprocessed', 'edges', 'contour_overlay', 'warped', 'binary'):
+                if res[k] is not None:
+                    save(args.out / (k+'.png'), res[k])
+            print(res['status'])
+        else:
+            gui(image, args)
+    except (ValueError, OSError, cv2.error, EOFError) as exc:
+        print(f'Scanner error: {exc}', file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

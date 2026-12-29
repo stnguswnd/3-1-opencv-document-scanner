@@ -24,6 +24,18 @@ def tile(a):
     return out
 
 
+def carry_forward_reviews(rows, paths=('local/reviews.csv', 'reports/results.csv')):
+    """Reuse verified review labels, including a fresh clone's checked-in review.
+
+    Source mismatches raise before the reviewed result table is overwritten. Copy rows so a
+    partially validated review cannot mutate the caller's generated evidence.
+    """
+    for path in map(Path, paths):
+        if path.is_file():
+            return merge([dict(row) for row in rows], load(path))
+    return rows
+
+
 def run(rows, sweep):
     ids = [r['image_id'] for r in rows]
     if not ids or len(ids) != len(set(ids)) or not all(name.isalnum() for name in ids):
@@ -61,16 +73,14 @@ def run(rows, sweep):
         gallery.append(np.zeros_like(gallery[0]))
     save('local/defaults.jpg', np.vstack([np.hstack(gallery[i:i+4]) for i in range(0,len(gallery),4)]))
     # Reuse judgments only if every original source field is identical.
-    fixed = default
-    if Path('local/reviews.csv').exists():
-        checked = merge([dict(zip(names, row)) for row in default], load('local/reviews.csv'))
-        fixed = [[row[key] for key in names] for row in checked]
+    checked = carry_forward_reviews([dict(zip(names, row)) for row in default])
+    fixed = [[row[key] for key in names] for row in checked]
     with open('reports/diagnostics.csv', 'w', newline='', encoding='utf8') as f:
         writer = csv.writer(f)
         writer.writerow(['image_id', 'status', 'max_contour_pct', 'rejected_before_selection'])
         writer.writerows(diagnostics)
     for path, data in [('reports/results.csv', fixed), ('reports/sweep.csv', trials),
-                       ('local/reviews.csv', default), ('local/trials.csv', trials)]:
+                       ('local/reviews.csv', fixed), ('local/trials.csv', trials)]:
         if path.startswith('local/') and Path(path).exists():
             continue
         with open(path, 'w', newline='', encoding='utf8') as f:

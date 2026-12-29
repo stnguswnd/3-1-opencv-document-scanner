@@ -1,0 +1,2 @@
+PASS: all 20 fresh source records match the historical reviewed records.
+PASS: historical labels (5 success, 4 partial, 11 failure) carry forward without changing new pending evidence.

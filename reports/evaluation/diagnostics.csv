@@ -1,0 +1,21 @@
+image_id,status,max_contour_pct,rejected_before_selection
+doc01,detected,10.05,vertices=7 / vertices=6 / vertices=6 / vertices=9
+doc02,no_quad,9.13,vertices=14 / vertices=7 / vertices=5 / remaining area < 8%
+doc03,detected,8.78,
+doc04,no_quad,5.04,remaining area < 8%
+doc05,detected,76.07,vertices=8 / vertices=7 / vertices=5
+doc06,detected,82.09,
+doc07,detected,74.96,
+doc08,no_quad,0.50,remaining area < 8%
+doc09,no_quad,0.46,remaining area < 8%
+doc10,no_quad,9.37,"area=8.97%, min_side=15.0%, ratio=5.25 / area=8.97%, min_side=15.0%, ratio=5.25 / area=8.97%, min_side=15.0%, ratio=5.25 / remaining area < 8%"
+doc11,no_quad,36.75,vertices=11 / vertices=6 / nonconvex / remaining area < 8%
+doc12,detected,87.98,
+doc13,detected,67.62,
+doc14,no_quad,7.86,remaining area < 8%
+doc15,detected,27.12,vertices=8 / vertices=8 / vertices=3 / vertices=5
+doc16,detected,71.71,
+doc17,no_quad,4.95,remaining area < 8%
+doc18,no_quad,9.59,"area=9.45%, min_side=14.7%, ratio=6.16 / area=9.45%, min_side=14.7%, ratio=6.16 / area=9.45%, min_side=14.7%, ratio=6.16 / area=9.16%, min_side=14.3%, ratio=6.37 / area=9.16%, min_side=14.3%, ratio=6.37 / area=9.16%, min_side=14.3%, ratio=6.37 / area=9.23%, min_side=14.4%, ratio=6.28 / area=9.23%, min_side=14.4%, ratio=6.28 / area=9.23%, min_side=14.4%, ratio=6.28 / area=8.76%, min_side=13.7%, ratio=6.56 / area=8.76%, min_side=13.7%, ratio=6.56 / area=8.76%, min_side=13.7%, ratio=6.56 / remaining area < 8%"
+doc19,no_quad,7.51,remaining area < 8%
+doc20,detected,78.50,

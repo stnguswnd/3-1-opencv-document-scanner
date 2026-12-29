@@ -1,0 +1,3 @@
+Saved local/evaluation-gui/binary.png
+PASS: native OpenCV windows opened, trackbars updated, s saved, q closed.
+Scope: programmatic GUI smoke test, not a human usability review.
